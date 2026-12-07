@@ -19,17 +19,8 @@ export default authMiddleware({
     ]
 });
 
-// Only routes that genuinely need an identity pass through Clerk. The public
-// surface - the home page, every event page, the webhooks - stays plain Next.js, so
-// a link unfurler or a reader without JavaScript gets the page, not a challenge.
+// Clerk runs on every route here because the header renders Clerk's client
+// components, which need its middleware. Public routes are listed below.
 export const config = {
-    matcher: [
-        '/profile(.*)',
-        '/orders(.*)',
-        '/events/create-event(.*)',
-        '/events/:id/update(.*)',
-        '/sign-in(.*)',
-        '/sign-up(.*)',
-        '/api/uploadthing(.*)'
-    ],
+    matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
 };
