@@ -1,7 +1,8 @@
 import React from 'react'
 import Search  from '@/components/shared/Search'
 import { getOrdersByEvent } from '@/lib/actions/order.actions'
-import { formatDateTime, formatPrice } from '@/lib/utils'
+import { formatPrice } from '@/lib/utils'
+import LocalDateTime from '@/components/shared/LocalDateTime'
 import { SearchParamProps } from '@/types'
 import { IOrderItem } from '@/lib/database/models/order.model'
 
@@ -52,7 +53,7 @@ const OrdersPage = async ({ searchParams }: SearchParamProps) => {
                                                 <td className="min-w-[150px] py-4">{row.buyer}</td>
                                                 <td className="min-w-[200px] py-4 pr-4">{row.email}</td>
                                                 <td className="min-w-[150px] py-4">
-                                                    {formatDateTime(row.createdAt).dateTime}
+                                                    <LocalDateTime date={row.createdAt} />
                                                 </td>
                                                 <td className="min-w-[100px] py-4 text-right">
                                                     {formatPrice(row.totalAmount)}

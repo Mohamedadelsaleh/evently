@@ -1,7 +1,7 @@
 import CheckoutButton from "@/components/shared/CheckoutButton";
 import Collection from "@/components/shared/Collection";
 import { getEventById, getRelatedEventsByCategory } from "@/lib/actions/event.actions";
-import { formatDateTime } from "@/lib/utils";
+import LocalDateTime from "@/components/shared/LocalDateTime";
 import { SearchParamProps } from "@/types";
 import Image from "next/image";
 import React from "react";
@@ -56,12 +56,12 @@ const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) 
                   <Image src='/assets/icons/calendar.svg' alt="clenderIcon" width={32} height={32} />
                   <div className="p-medium-16 lg:p-regular-20 flex flex-wrap items-center">
                     <p>
-                      {formatDateTime(event.startDateTime).dateOnly} - {' '}
-                      {formatDateTime(event.startDateTime).timeOnly} &nbsp;
+                      <LocalDateTime date={event.startDateTime} variant="dateOnly" /> - {' '}
+                      <LocalDateTime date={event.startDateTime} variant="timeOnly" /> &nbsp;
                     </p>
                     <p>
-                      {formatDateTime(event.endDateTime).dateOnly} - {' '}
-                      {formatDateTime(event.endDateTime).timeOnly}
+                      <LocalDateTime date={event.endDateTime} variant="dateOnly" /> - {' '}
+                      <LocalDateTime date={event.endDateTime} variant="timeOnly" />
                     </p>
                   </div>
                 </div>

@@ -1,5 +1,5 @@
 import { IEvent } from "@/lib/database/models/event.model";
-import { formatDateTime } from "@/lib/utils";
+import LocalDateTime from "./LocalDateTime";
 import { auth } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
@@ -52,7 +52,7 @@ const Card = ({ event, hasOrderLink, hidePrice }: CardProps) => {
                     )
                 }
                 <p className="p-medium-16 p-medium-18 text-grey-500">
-                    {formatDateTime(event.startDateTime).dateTime}
+                    <LocalDateTime date={event.startDateTime} />
                 </p>
                 <Link href={`/events/${event._id}`}>
                     <p className="p-medium-16 md:p-medium-20 line-clamp-2 flex-1 text-black">

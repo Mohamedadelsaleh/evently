@@ -53,6 +53,54 @@ export const formatDateTime = (dateString: Date) => {
   };
 };
 
+/**
+ * Formats an instant for display. When `timeZone` is given the instant is
+ * rendered in that zone; otherwise the runtime's own zone is used (in a
+ * browser that is the visitor's zone). Times always carry a short zone name
+ * so the reader knows which clock they are looking at.
+ */
+export const formatDateTimeInTimeZone = (
+  dateString: Date | string,
+  timeZone?: string,
+  locale?: string
+) => {
+  const date = new Date(dateString);
+  const zone = timeZone ? { timeZone } : {};
+
+  const dateTimeOptions: Intl.DateTimeFormatOptions = {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    hour12: true,
+    timeZoneName: "short",
+    ...zone,
+  };
+
+  const dateOptions: Intl.DateTimeFormatOptions = {
+    weekday: "short",
+    month: "short",
+    year: "numeric",
+    day: "numeric",
+    ...zone,
+  };
+
+  const timeOptions: Intl.DateTimeFormatOptions = {
+    hour: "numeric",
+    minute: "numeric",
+    hour12: true,
+    timeZoneName: "short",
+    ...zone,
+  };
+
+  return {
+    dateTime: date.toLocaleString(locale, dateTimeOptions),
+    dateOnly: date.toLocaleString(locale, dateOptions),
+    timeOnly: date.toLocaleString(locale, timeOptions),
+  };
+};
+
 export const convertFileToUrl = (file: File) => URL.createObjectURL(file);
 
 export const formatPrice = (price: string) => {
