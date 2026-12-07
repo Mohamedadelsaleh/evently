@@ -1,6 +1,5 @@
 import { IEvent } from "@/lib/database/models/event.model";
 import LocalDateTime from "./LocalDateTime";
-import { auth } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -11,13 +10,12 @@ type CardProps = {
   event: IEvent;
   hasOrderLink: boolean;
   hidePrice: boolean;
+  // Passed in by the caller that already knows who is signed in. The card asks
+  // Clerk nothing, so the public grid renders with no session and no middleware.
+  isCreator?: boolean;
 };
 
-const Card = ({ event, hasOrderLink, hidePrice }: CardProps) => {
-
-    const { sessionClaims } = auth();
-    const userId = sessionClaims?.userId as string;
-    const isEventCreator = userId === event.organizer._id.toString();
+const Card = ({ event, hasOrderLink, hidePrice, isCreator = false }: CardProps) => {
 
     return (
         <div className="group relative flex min-h-[380px] w-full max-w-[400px] flex-col overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-lg md:min-h-[438px]">
@@ -28,7 +26,7 @@ const Card = ({ event, hasOrderLink, hidePrice }: CardProps) => {
             />
             {/* IS EVENT CREATOR */}
 
-            {isEventCreator && !hidePrice && (
+            {isCreator && !hidePrice && (
                 <div className="absolute right-2 top-2 flex flex-col gap-4 rounded-xl bg-white p-3 shadow-sm transition-all">
                     <Link href={`/events/${event._id}/update`}>
                         <Image src='/assets/icons/edit.svg' alt="edit" width={20} height={20} />
