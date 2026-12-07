@@ -4,6 +4,7 @@ import { getEventById, getRelatedEventsByCategory } from "@/lib/actions/event.ac
 import LocalDateTime from "@/components/shared/LocalDateTime";
 import { SearchParamProps } from "@/types";
 import Image from "next/image";
+import { eventImage } from "@/lib/eventCover";
 import React from "react";
 
 const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) => {
@@ -21,7 +22,7 @@ const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) 
       <section className="flex justify-center bg-primary-50 bg-dotted-pattern bg-contain">
         <div className="grid grid-cols-1 md:grid-cols-2 2xl:max-w-7xl">
           <Image
-            src={event.imageUrl}
+            src={eventImage(event.imageUrl)}
             alt="eventImage"
             width={1000}
             height={1000}

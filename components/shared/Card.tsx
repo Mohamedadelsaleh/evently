@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import DeleteConfirmation from "./DeleteConfirmation";
+import { eventImage } from "@/lib/eventCover";
 
 type CardProps = {
   event: IEvent;
@@ -22,7 +23,7 @@ const Card = ({ event, hasOrderLink, hidePrice }: CardProps) => {
         <div className="group relative flex min-h-[380px] w-full max-w-[400px] flex-col overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-lg md:min-h-[438px]">
             <Link
                 href={`/events/${event._id}`}
-                style={{ backgroundImage: `url(${event.imageUrl})` }}
+                style={{ backgroundImage: `url(${eventImage(event.imageUrl)})` }}
                 className="flex-center flex-grow bg-green-50 bg-cover bg-center text-grey-500"
             />
             {/* IS EVENT CREATOR */}
