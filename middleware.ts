@@ -1,13 +1,14 @@
 import { authMiddleware } from "@clerk/nextjs";
 
-// This example protects all routes including api/trpc routes
-// Please edit this to allow other routes to be public as needed.
-// See https://clerk.com/docs/references/nextjs/auth-middleware for more information about configuring your Middleware
-
+// Clerk only runs where the app actually needs a session: the signed-in pages,
+// the sign-in/sign-up screens and the webhook. The public pages (the home page
+// and every event detail page) never touch Clerk, so a stranger, a crawler or a
+// link unfurler gets the page itself instead of Clerk's dev-instance
+// interstitial. Anything that reads auth() server-side must be listed here.
 export default authMiddleware({
     publicRoutes: [
-        '/',
-        '/events/:id',
+        '/sign-in(.*)',
+        '/sign-up(.*)',
         '/api/webhook/clerk',
         '/api/webhook/stripe',
         '/api/uploadthing'
@@ -19,8 +20,14 @@ export default authMiddleware({
     ]
 });
 
-// Clerk runs on every route here because the header renders Clerk's client
-// components, which need its middleware. Public routes are listed below.
 export const config = {
-    matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
+    matcher: [
+        '/profile(.*)',
+        '/orders(.*)',
+        '/events/create-event(.*)',
+        '/events/:id/update(.*)',
+        '/sign-in(.*)',
+        '/sign-up(.*)',
+        '/(api|trpc)(.*)'
+    ],
 };
