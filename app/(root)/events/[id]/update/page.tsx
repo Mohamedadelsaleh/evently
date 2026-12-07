@@ -2,6 +2,7 @@ import EventForm from '@/components/shared/EventForm';
 import { getEventById } from '@/lib/actions/event.actions';
 import { auth } from '@clerk/nextjs';
 import React from 'react';
+import { notFound } from 'next/navigation';
 
 type UpdateEventProps = {
   params : {
@@ -15,6 +16,8 @@ const UpdateEvent = async ({ params : {id}}: UpdateEventProps) => {
 
   const userId = sessionClaims?.userId as string;
   const event = await getEventById(id)
+
+  if (!event) notFound();
 
   return (
     <>

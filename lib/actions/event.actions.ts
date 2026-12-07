@@ -61,7 +61,9 @@ export const getEventById = async (eventId: string) => {
         await connectToDatabase();
 
         const event = await populateEvent(Event.findById(eventId));
-        if(!event) throw new Error("Event not found");
+        // A missing event is a normal answer, not an error: the caller decides
+        // whether that is a 404. Throwing here turned every unknown id into a 500.
+        if (!event) return null;
         return JSON.parse(JSON.stringify(event));
 
     } catch (error) {
