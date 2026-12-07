@@ -6,9 +6,12 @@ import { SearchParamProps } from "@/types";
 import Image from "next/image";
 import { eventImage } from "@/lib/eventCover";
 import React from "react";
+import { notFound } from "next/navigation";
 
 const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) => {
   const event = await getEventById(id);
+
+  if (!event) notFound();
   const relatedEvents = await getRelatedEventsByCategory(
     {
       categoryId: event.category._id,
