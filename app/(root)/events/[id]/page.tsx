@@ -3,10 +3,32 @@ import Collection from "@/components/shared/Collection";
 import { getEventById, getRelatedEventsByCategory } from "@/lib/actions/event.actions";
 import LocalDateTime from "@/components/shared/LocalDateTime";
 import { SearchParamProps } from "@/types";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { eventImage } from "@/lib/eventCover";
 import React from "react";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({ params: { id } }: SearchParamProps): Promise<Metadata> {
+  const event = await getEventById(id);
+  if (!event) return { title: 'Event not found - Evently' };
+
+  const image = eventImage(event.imageUrl);
+  const description =
+    event.description?.slice(0, 160) ?? 'An event on Evently - browse and book in a few clicks.';
+
+  return {
+    title: `${event.title} - Evently`,
+    description,
+    openGraph: {
+      type: 'article',
+      title: event.title,
+      description,
+      images: [{ url: image, alt: event.title }],
+    },
+    twitter: { card: 'summary_large_image', title: event.title, description, images: [image] },
+  };
+}
 
 const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) => {
   const event = await getEventById(id);

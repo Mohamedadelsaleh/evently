@@ -37,6 +37,7 @@ const Profile = async ({ searchParams } : SearchParamProps) => {
                     emptyTitle="No Event Tickets Purchased Yet."
                     emptyStateSubText="Explore Events and Purchase!"
                     collectionType="My_Tickets"
+                    userId={userId}
                     limit={3}
                     page={ordersPage}
                     urlParamName='ordersPage'
@@ -61,6 +62,7 @@ const Profile = async ({ searchParams } : SearchParamProps) => {
                     emptyTitle="No Event Have Been Created Yet."
                     emptyStateSubText="Create Your Event NOW!"
                     collectionType="Events_Organized"
+                    userId={userId}
                     limit={3}
                     page={eventsPage}
                     urlParamName='eventsPage'

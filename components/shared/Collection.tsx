@@ -12,6 +12,7 @@ type CollectionProps = {
   page: number | string;
   totalPages?: number;
   urlParamName?: string;
+  userId?: string;
 };
 
 const Collection = ({
@@ -23,6 +24,7 @@ const Collection = ({
   page,
   totalPages = 0,
   urlParamName,
+  userId,
 }: CollectionProps) => {
   return (
     <>
@@ -39,6 +41,7 @@ const Collection = ({
                                         event={event}
                                         hasOrderLink={hasOrderLink}
                                         hidePrice={hidePrice}
+                                        isCreator={!!userId && userId === event.organizer?._id?.toString()}
                                     />
                                 </li>
                             )
