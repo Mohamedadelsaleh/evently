@@ -9,6 +9,12 @@ const DEMO_COVERS: Record<string, string> = {
   sunriseyoga: '/assets/images/events/sunrise-yoga.jpg',
   arabiccalligraphy: '/assets/images/events/arabic-calligraphy.jpg',
   desertsound: '/assets/images/events/desert-sound.jpg',
+  ceramicsstudio: '/assets/images/events/ceramics-studio.jpg',
+  alexstreetfood: '/assets/images/events/alex-street-food.jpg',
+  foundersbreakfast: '/assets/images/events/founders-breakfast.jpg',
+  aitoolsteams: '/assets/images/events/ai-tools-teams.jpg',
+  sundaymarket: '/assets/images/events/sunday-market.jpg',
+  portraitwalk: '/assets/images/events/portrait-walk.jpg',
 };
 
 export const eventImage = (imageUrl: string) => {
