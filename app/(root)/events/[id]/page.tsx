@@ -12,13 +12,20 @@ const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) 
   const event = await getEventById(id);
 
   if (!event) notFound();
-  const relatedEvents = await getRelatedEventsByCategory(
-    {
-      categoryId: event.category._id,
-      eventId: event._id,
-      page: searchParams.page as string,
-    }
-  )
+
+  // A seeded record can be missing its category or organiser reference. The page
+  // still has everything it needs to describe the event, so it renders and drops
+  // only the parts that depend on the missing relation, rather than throwing.
+  const category = event.category ?? null;
+  const organizer = event.organizer ?? null;
+
+  const relatedEvents = category
+    ? await getRelatedEventsByCategory({
+        categoryId: category._id,
+        eventId: event._id,
+        page: searchParams.page as string,
+      })
+    : null;
 
   return (
     <>
@@ -41,15 +48,19 @@ const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) 
                           <p className="p-bold-20 rounded-full bg-green-500/10 px-5 py-2 text-green-700">
                               {event.isFree ? 'FREE' : `E£${event.price}` }
                           </p>
-                          <p className="p-medium-16 rounded-full bg-grey-500/10 px-4 py-2.5 text-grey-500 sm:truncate">
-                            {event.category.name}
-                          </p>
+                          {category && (
+                            <p className="p-medium-16 rounded-full bg-grey-500/10 px-4 py-2.5 text-grey-500 sm:truncate">
+                              {category.name}
+                            </p>
+                          )}
                       </div>
 
-                      <p className="p-medium-18 ml-2 mt-2 sm:mt-0">
-                          by{' '}
-                          <span className="text-primary-500">{event.organizer.firstName} {event.organizer.lastName}</span>
-                      </p>
+                      {organizer && (
+                        <p className="p-medium-18 ml-2 mt-2 sm:mt-0">
+                            by{' '}
+                            <span className="text-primary-500">{organizer.firstName} {organizer.lastName}</span>
+                        </p>
+                      )}
                   </div>
               </div>
               {/* Checkout button */}
@@ -93,18 +104,20 @@ const EventDetails = async ({ params: { id }, searchParams }: SearchParamProps) 
         </div>
       </section>
       {/* Events From the same Category */}
-      <section className="wrapper my-8 flex flex-col gap-8 md:gap-12">
-        <h2 className="h2-bold">Related Events</h2>
-        <Collection 
-          data={relatedEvents?.data}
-          emptyTitle="No Events Found"
-          emptyStateSubText="Come back later"
-          collectionType="All_Events"
-          limit={3}
-          page={searchParams.page as string}
-          totalPages={relatedEvents?.totalPages}
-        />
-      </section>
+      {relatedEvents && (
+        <section className="wrapper my-8 flex flex-col gap-8 md:gap-12">
+          <h2 className="h2-bold">Related Events</h2>
+          <Collection 
+            data={relatedEvents.data}
+            emptyTitle="No Events Found"
+            emptyStateSubText="Come back later"
+            collectionType="All_Events"
+            limit={3}
+            page={searchParams.page as string}
+            totalPages={relatedEvents.totalPages}
+          />
+        </section>
+      )}
     </>
 
   );
